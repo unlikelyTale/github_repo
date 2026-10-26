@@ -1,0 +1,18 @@
+With calls as (
+  select
+    callerid,
+    cast(datecalled as date) as called_date,
+    min(datecalled) as first_call,
+    max(datecalled) as last_call
+  from phonelog
+  group by
+    callerid,
+    cast(datecalled as date)
+)
+select
+  c.*,
+  p1.Recipientid
+from calls c
+inner join phonelog p1 on c.callerid = p1.callerid and c.first_call = p1.datecalled
+inner join phonelog p2 on c.callerid = p2.callerid and c.last_call = p2.datecalled
+where p1.Recipientid = p2.Recipientid

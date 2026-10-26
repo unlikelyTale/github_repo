@@ -1,0 +1,26 @@
+-- Till now (till coffee machine) we did procedural programming. But it became complex, multiple relations etc
+
+-- What OOP adds: bundling data with the behavior that belongs to it
+OOP groups related data and functions together into a single unit (an object), 
+instead of passing data between standalone functions.
+
+
+--When OOP genuinely helps
+You have many "things" of the same kind, each with their own state.
+The data needs to stay consistent/protected. (encapsulation)
+You have variations of a "thing" that share behavior but differ in specifics. (inheritance/polymorphism)
+The codebase is large and built by multiple people.
+It simplifies relationships between functions and variables.
+
+--When procedural is genuinely simpler and better
+Scripts, data pipelines, one-off calculations
+Pure data transformations — input → function → output,
+For DE works mostly this
+
+Rule of thumb
+
+Ask: "Do I have multiple things of the same kind, each needing their own data and behavior, that I'll create/reuse many times?"
+
+Yes → OOP fits naturally (a Contestant, an Account, a Shape, a Sorter)
+No, it's just "take this input, produce this output" → procedural is simpler and has less ceremony
+

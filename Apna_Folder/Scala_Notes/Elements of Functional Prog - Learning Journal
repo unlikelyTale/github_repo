@@ -1,0 +1,124 @@
+Functional Programming - Way of writing software applicagtions using pure functions and immutble values.
+
+Elements of Functional Programming
+1.Pure functions and Side effects 
+2.Referential Transparency 
+3.First Class functions and Higher Order Functions 
+4.Anonymous Functions 
+5.Immutability 
+6.Recursion and Tail Recursion 
+7.Statements 
+8.Strict and Non-Strict(Lazy) Evaluation 
+9.Pattern Matching 
+10.Closures
+
+1.Pure Function - 
+1.Input solely determines the output.
+2.Function doesnot change its input (Confusion between Call by Value and Call by reference is out of scope.)
+3.Function doesnot do anything else except computing the output like saving to a file or printing to the console.
+
+To validate purity of function check for referential transparency -
+A func is said to be referentially transparent if we can replace it with a corresponding value without changing program's behaviour.we can do this with pure functions as they always return same value as long as inputs are same.
+
+e.g. Suppose there is a func that interacts with a global variable,its not a pure function as for same input diff output is possible as it depends on glob var and it has side effects as it changes value of that glob var.
+
+
+g = 10
+def fun (i):
+    g = i+g
+    return g
+
+Why Pure functions ?
+
+--Composable (chaining of functions) : res = this(a).dothis(b).alsothis(c)
+--Easy to test
+--Memoizable/Caching : As same output for same inp, we can cache for non pure functions, difficult to cache as it gives diff output.
+--Can be lazy
+
+
+3.First Class functions and Higher Order Functions :
+
+First Class function - If you can treat a function as a value,its a first class function
+--You can assign it to a variable.
+--You can pass it as an argument to other functions.
+--You can return it as a value from other functions. 
+
+Higher Order functions - Func that does at least one of the following :
+    Takes one or more functions as argument
+    Returns a function as its result
+
+--Abstraction is the main advantage of HO functions.Abstraction makes applications extendable. You communicate what to do rather than the implementation.
+
+
+5. Immutability - Program using Constants
+Benefits : -It helps to adopt mathematical approach
+-- It is more thread safe.
+-- we can covert loops into recursion and avoid mutation
+
+
+6.Tail Recursion:
+
+--[5,4,3,2,1] -> 5 is head,[4,3,2,1] is tail
+  [4,3,2,1] -> 4 is head,[3,2,1] is tail
+--Recursion is always done on lists.
+--To approach a recursion-
+    1.Identify the list
+    2.implement the termination condition
+    3.Compute the head and recurs with the tail
+
+But recursion builds up the stack memory as evefry call takes space in stack, so to avoid this the recursive call should be the last action .
+
+Recursive function:
+def rfactorial(n):
+    if n<=0:
+        return 1
+    else
+        return n*rfactorial(n-1)
+--Here multiplication is the last action (after rec. call returns a value multiple action happens)
+
+Tail Recursive function:
+def tfactorial(n,f):
+    if n<=0:
+        return f
+    else
+        return tfactorial(n-1,n*f)
+--Here factorial call is the last action,complier converts these types of recursion to loops under the hood, thus avoids taking stack space in memory
+
+8.Strict and Lazy Evaluation :
+Pattern 
+--Strict Evaluation - Executes immediately
+--Lazy Evaluation - when used for the first time
+
+Why lazy - To create data structures to handle large volumes of data efficiently
+
+9.Pattern Matching:
+
+In OOPS, we have attributes to construct an object and methods to call, think if you need to add more and more functions all the time to achieve a usecase.
+
+In FP, we deconstruct the object and create functions and achieve gretaer flexibility.
+ 
+--I see Pattern Matching when I see :
+    Deconstructing Objects
+    Type Checking
+    Testing 'if conditions' and taking actions
+
+
+10.Closures :
+Closures are just like functions - can be pure or impure.
+A function that uses a free variable is a closure.
+Free variable means think of a global variable that the function is using.
+The closure can also change the value of that free variable (global variable) which will be visible to the outside world.
+A closure is pure if it uses constant free variable and impure if it uses variable.
+
+Benefits -
+OOPS - create and passing of Objects
+FP - cretae and passing of Functions
+In OOPS we carry two things - methods and state of data
+Closures can be useful to carry state of data
+
+
+
+
+
+
+

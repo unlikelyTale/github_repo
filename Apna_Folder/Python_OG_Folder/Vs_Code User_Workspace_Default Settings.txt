@@ -1,0 +1,40 @@
+These are two related but separate questions — VS Code's settings **scope** (User/Workspace/Default) and the **file formats** you can view them in (UI vs JSON). Let me untangle both.
+
+## The three scopes: User, Workspace, Default
+
+| Scope | What it affects | Where it's stored | Priority |
+|---|---|---|---|
+| **Default** | VS Code's and extensions' built-in defaults | Not a file you edit — these are hardcoded fallback values | Lowest |
+| **User** | Every project/folder you open on this machine | A single global file, `~/Library/Application Support/Code/User/settings.json` on Mac | Middle |
+| **Workspace** | Only the current folder/project you have open | A file inside that specific project: `.vscode/settings.json` | Highest |
+
+**How they combine:** Workspace settings **override** User settings, which **override** Default settings, for any key that's set in more than one place. If a setting isn't defined in Workspace or User, VS Code falls back to the Default.
+
+**Example relevant to you:** if your User settings say `"editor.defaultFormatter": "esbenp.prettier-vscode"` globally, but one specific project has a `.vscode/settings.json` with `"editor.defaultFormatter": "ms-python.black-formatter"`, that one project will use Black regardless of your User setting — because Workspace wins.
+
+## Why this matters for your screenshot
+
+Notice the text: **"Editor: Default Formatter (Also modified in Python > User)"**. This is VS Code telling you: *this exact setting is ALSO being set elsewhere* — specifically inside the `"[python]"` language-specific block in your User settings (which is what we added earlier: `"editor.defaultFormatter": "ms-python.black-formatter"` nested under `"[python]"`). VS Code shows this note so you're not confused about why Python files behave differently from the general default shown here (Prettier).
+
+This is a **third kind of layering**, separate from User/Workspace/Default — **language-specific overrides**. Even within "User" scope, a setting can be set both globally and per-language, and the per-language one wins for that language. That's exactly the structure we built in your `settings.json`:
+
+```jsonc
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",   // global User default
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter"   // overrides it, but only for .py files
+  }
+}
+```
+
+## The User / Workspace tabs in the Settings UI
+
+Those two tabs (visible in your screenshot) just let you **view and edit** settings at each scope through the graphical UI instead of hand-editing JSON:
+- **User tab** → edits your global `settings.json`
+- **Workspace tab** → edits the current project's `.vscode/settings.json`
+
+There's no separate "Default" tab because defaults aren't meant to be edited — they're the baseline every extension/VS Code ships with.
+
+## Practical takeaway for your setup
+
+Since your Prettier/Black config is something you want **everywhere**, keep it in **User** settings (which is what we did) — you don't need a Workspace override unless a specific project needs different formatter behavior than the rest of your machine.

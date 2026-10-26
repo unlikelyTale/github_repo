@@ -1,0 +1,17 @@
+with running_cost as (
+  select
+    *,
+    sum(cost) over (order by cost asc) as r_cost
+  from products
+)
+select
+  customer_id,
+  budget,
+  count(1) as no_of_products,
+  string_agg(product_id, ',') as list_of_products
+from customer_budget cb
+left join running_cost rc
+  on rc.r_cost <= cb.budget
+group by
+  customer_id,
+  budget;

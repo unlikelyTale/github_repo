@@ -1,0 +1,7 @@
+select t1.Trade_stock,t1.Trade_ID,t2.Trade_ID ,t1.Trade_Timestamp,t2.Trade_Timestamp,t1.Price,t2.Price
+,abs(t1.Price-t2.Price)*1.0/t1.Price * 100
+from Trade_tbl t1
+inner join Trade_tbl t2 on t1.Trade_Stock=t2.Trade_Stock
+where t1.Trade_Timestamp<t2.Trade_Timestamp and DATEDIFF(second,t1.Trade_Timestamp,t2.Trade_Timestamp)<10
+and abs(t1.Price-t2.Price)*1.0/t1.Price * 100 > 10
+order by t1.Trade_ID;

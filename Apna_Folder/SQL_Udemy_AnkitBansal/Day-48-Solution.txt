@@ -1,0 +1,19 @@
+with rnk_data as (
+    select *,
+    rank() over(partition by user_id order by created_at asc) as rn
+    from marketing_campaign
+    --where user_id in (11,14,25)
+),
+first_app_purchases as
+(
+select * from rnk_data where rn=1
+),
+except_first_app_purchases as
+(
+select * from rnk_data where rn>1
+)
+select
+a.user_id--,a.product_id,a.created_at,b.user_id,b.product_id,b.created_at
+from except_first_app_purchases a
+left join first_app_purchases b on a.user_id=b.user_id and a.product_id=b.product_id
+where b.product_id is null;

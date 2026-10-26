@@ -1,0 +1,408 @@
+var DsAuthLib = $.import("apple.gbi.xsauth.XSAuthDS", "DsAuthLib"); 
+
+//Import  HDBConnection 
+var conLib =  $.import("apple.gbi.finance.ca", "Connections");
+
+var constantsLib = $.import("apple.gbi.finance.ca.ca_tax_units.xs", "CA_TU_Constant");
+var DSAuthA2A = $.import("apple.gbi.xsauth.XSAuthDS", "DSAuthA2A"); 
+
+
+
+function output(content,body, status){
+	$.response.status = status;
+	$.response.contentType = content;
+	$.response.setBody(body);
+}
+
+/**
+ * PD2 STRATOS object creation script
+ */
+function prepareJSON(appId, rows, objs){
+	var dsidsObjects = [];
+	for(var i=0; i<rows.length; i++){
+		var individualAuthObj = DSIDObject(rows[i], objs);
+		if(individualAuthObj.STATUS == "ERROR" ){
+			$.trace.error(appId + "||FUNCTION_NAME:::::prepareJSON - Error while creating payload" + JSON.stringify(individualAuthObj));
+			return individualAuthObj;
+		}
+		dsidsObjects.push(individualAuthObj);
+	}
+	return {
+            "EspServiceRequest": {
+                "espRequestPayload": {
+                    "header": {},
+                    "body": {
+                    "ZAppUserAuthCheckRequest": {
+                        "ImApplication": {
+                        "ZvcaApplication": {
+                            "Application": appId,
+                            "MsgFlag": "X",
+                            "Dsid": dsidsObjects
+                        }
+                        }
+                    }
+                    }
+                }
+            }
+		};
+}
+
+/**
+ * PD2 STRATOS object creation script
+ * internal details
+ */
+function DSIDObject(user_filters, objs){
+	$.trace.error("||FUNCTION_NAME:::::DSIDObject>>>>" + JSON.stringify(user_filters) + "; obj=>>>>" + JSON.stringify(objs) )
+	var numberFilters = ["VKORG"];
+	var AuthObj = {
+            "ZvcaDsid": {
+                "Dsid": user_filters.UPLDR_DSID,//'880400884'
+                "Authobj": []
+              }
+            };
+    var valuesInAllowedRange = [], valuesNotInAllowedRange = {};
+    
+	Object.keys(objs).forEach(key => {
+        var value = objs[key];
+		// $.trace.error("dsidObject>>>", user_filters.UPLDR_DSID, key, value);
+		var obj =  {
+				 "ZvcaAuthObj": {
+		                "Objct": key,
+		                "Details": []
+				 }
+		};
+		Object.keys(value).forEach(field => {
+            var val = value[field];
+			valuesInAllowedRange = [];
+			if(!Array.isArray(val)){
+			// FYI.. user input should not contain normal field as filter
+				// $.trace.error("non - array side hello", key)
+				obj.ZvcaAuthObj.Details.push({
+			          "ZvcaFieldVal": {
+			            "Field": field,
+			            "Von": val
+			          }
+			        });
+			}else{
+				if(!user_filters[field]){
+				// if user input dont contain array field
+					obj.ZvcaAuthObj.Details.push({
+			          "ZvcaFieldVal": {
+			            "Field": field,
+			            "Von": val
+			          }
+			        });
+				}else{
+					if( !Array.isArray(user_filters[field])){
+						user_filters[field] = [user_filters[field]];
+					}
+					// $.trace.error("ppp", field, user_filters[field], value[field])
+					for(var i=0; i<user_filters[field].length; i++){
+						var user_filter = user_filters[field][i];
+						for(var j=0; j<value[field].length; j++){
+							var allowedValues = value[field][j];
+							// $.trace.error("all iterate", field, numberFilters.indexOf(field), user_filter, allowedValues, isNaN(Number(allowedValues)))
+							// if(!isNaN(Number(allowedValues))){
+							if(!(numberFilters.indexOf(field) > -1)){
+								if( user_filter == allowedValues ){
+									// $.trace.error("found normal element", allowedValues, user_filter);
+									valuesInAllowedRange.push(user_filter)
+								}
+							}else if(Array.isArray(allowedValues)){
+								if((Number(allowedValues[0]) - Number(user_filter) <= 0 && Number(allowedValues[1]) - Number(user_filter) >= 0)){
+									// $.trace.error("found in array", allowedValues, user_filter);
+									valuesInAllowedRange.push(user_filter)
+								}
+							}else{
+								if( Number(user_filter) == Number(allowedValues) ){
+									// $.trace.error("found normal element", allowedValues, user_filter);
+									valuesInAllowedRange.push(user_filter)
+								}
+							}
+							if(valuesInAllowedRange.indexOf(user_filter) > -1) break;
+						}						
+					}
+					$.trace.error("valuesInAllowedRange>>" + field + "--" + JSON.stringify(valuesInAllowedRange) + "; field value=>>" + JSON.stringify(user_filters[field]) )
+					if(valuesInAllowedRange.length == user_filters[field].length){
+//							obj.ZvcaAuthObj.Details.push({
+//			     		   	  "ZvcaFieldVal": {
+//			      		  	 	   "Field": field,
+//			        		 	   "Von": user_filters[field]
+//			         		 }
+//			        		});
+						user_filters[field].forEach(inputVal => {
+							obj.ZvcaAuthObj.Details.push({
+			     		   	  "ZvcaFieldVal": {
+			      		  	 	   "Field": field,
+			        		 	   "Von": inputVal
+			         		 }
+			        		});
+						})
+							
+			   		}else{
+			    		valuesNotInAllowedRange[field] = user_filters[field].filter(v => !(valuesInAllowedRange.indexOf(v) > -1));
+			    	}
+				}
+			}
+		})
+		if(!Object.keys(valuesNotInAllowedRange).length){
+			AuthObj.ZvcaDsid.Authobj.push(obj);
+		}
+	})
+	if(Object.keys(valuesNotInAllowedRange).length){
+		var definations = {
+				"BLART": "Document Type",
+				"BUKRS": "Company Code",
+				"VKORG": "Sales Org"
+		}
+		var errorMessage = '';
+		Object.keys(valuesNotInAllowedRange).forEach((field, i) => {
+			errorMessage += (definations[field] || field) + ": " + valuesNotInAllowedRange[field].join(",");
+			if(i != Object.keys(valuesNotInAllowedRange).length - 1){
+				errorMessage += "/";
+			}
+		})
+        return {
+            "STATUS": "ERROR",
+            "MESSAGE": errorMessage + " not assigned to the ZTAUTH_CHECK table."
+        }
+    }
+	return AuthObj;
+}
+
+
+/**
+ * call IDMS to fetch token
+ * call STRATOS to get connected to PD2
+ * @returns validations from PD2 for all DSIDs 7 their respective SalesOrgs
+ */
+function updateStratos(rows){
+	var appName = "CA9SERVCALL"
+	var appId = "CA";
+	var appIdIDMS = '171010';
+		
+	$.trace.error("CA_TU_9SERVCALL||FUNCTION_NAME:::::updateStratos - test 0.02>>>>" + JSON.stringify(rows));
+	var appId = constantsLib.APP_ID;
+	
+	var res, status, responseTrackObj = {};
+	var conn = conLib.getConnection();
+	
+	var ObjForCAquery = "select DISTINCT APPLICATION, PROCESS, SUB_PROCESS, OBJCT, FIELD, VON, BIS, COMMENTS from \"SAP_CORE\".\"ZTAUTH_CHECK\" where APPLICATION='CA' AND PROCESS='K33' AND SUB_PROCESS='ANALYST' " ;
+	var pcall1 = conn.prepareStatement(ObjForCAquery);
+	pcall1.execute();
+	var rs1 = pcall1.getResultSet();
+	var objs = [];
+	while (rs1.next()) {
+		objs.push({
+			"APPLICATION" : rs1.getString(1),
+			"PROCESS" : rs1.getString(2),
+			"SUB_PROCESS" : rs1.getString(3),
+			"OBJCT" : rs1.getString(4),
+			"FIELD" : rs1.getString(5),
+			"VON" : rs1.getString(6),
+			"BIS" : rs1.getString(7),
+			"COMMENTS" : rs1.getString(8)
+		});
+	}
+	rs1.close();
+	pcall1.close();	
+	
+	if(!objs.length){
+		responseTrackObj.ERROR = "No Authorization object Maintained";
+		responseTrackObj.STATUS = "ERROR..FAILED";
+		$.trace.error("Error in Auth Obj finder::>>> No Authorization object Maintained");
+		return responseTrackObj;
+	}
+
+	var formatObj = {};
+	objs.forEach(row => {
+	    var {OBJCT, FIELD, VON, BIS} = row;
+	    if(formatObj[OBJCT]){
+	            if(!formatObj[OBJCT][FIELD]){
+	                if(BIS){ // MAX exist
+	                    Object.assign(formatObj[OBJCT], {
+	                        [FIELD]: [ [VON, BIS] ]
+	                    })
+	                }else{
+	                    Object.assign(formatObj[OBJCT], {
+	                        [FIELD]: VON
+	                    })
+	                }
+	            }else if(!Array.isArray(formatObj[OBJCT][FIELD])){
+	                if(BIS){ // MAX exist
+	                    formatObj[OBJCT][FIELD] = [ formatObj[OBJCT][FIELD], [VON, BIS] ];
+	                }else{
+	                    formatObj[OBJCT][FIELD] = [ formatObj[OBJCT][FIELD], VON];
+	                }
+	            }else{
+	                if(BIS){ // MAX exist
+	                    formatObj[OBJCT][FIELD].push([VON, BIS]);
+	                }else{
+	                    formatObj[OBJCT][FIELD].push(VON);
+	                }
+	            }
+	    }else{
+	        if(BIS){ // MAX exist
+	            formatObj[OBJCT] = {
+	                [FIELD]: [ [VON, BIS] ]
+	            }
+	        }else{
+	            formatObj[OBJCT] = {
+	                [FIELD]: VON
+	            }
+	        }
+	    }
+	})
+
+	var payload = prepareJSON(appId, rows, formatObj);
+	$.trace.error("CA_TU_9SERVCALL||Fn::updateStratos - ObjForCAquery>>" + JSON.stringify(objs) + "; formatObj>>" + JSON.stringify(formatObj) + "; rows>>" + JSON.stringify(rows) + "; payload>>" + JSON.stringify(payload));
+	if(payload.STATUS == "ERROR"){
+		payload.ERROR = payload.MESSAGE || "ERROR occured while creating payload for STRATOS";
+		return payload;
+	}
+	
+	var responseFromPD2 = DSAuthA2A.StratosResponse(appName, appId, {"context": "#AppUserAuthCheck#"}, payload, {
+		'contentType': 'application/json',
+	 //	'HTTP_HEADER_SSPh_AUTH_TOKEN', appTokenFromDS,
+		'tokenType': 'A3_TOKEN',
+		'seqNo': "12",
+		'consumerId': appIdIDMS,
+		'clientVersion': '2.0',
+		
+		'trustStoreName': 'PD2',
+		'PRODtrustStoreName': 'PD2-PROD',
+		
+		'inputDataFormat': 'ESP_JSON',
+		'outputDataFormat': 'ESP_JSON',
+		'serviceName': 'AppUserAuthCheck',
+		'serviceOPR': 'ZAppUserAuthCheck',
+		'serviceVer': '1.0'
+	})
+	return responseFromPD2;
+}
+
+/**
+ * PD2 calls through STRATOS
+ * Allocate tab submit additional functionality
+ */
+
+function checkPD2ForAccess(pay_keys, dsid, username){
+	var conn = conLib.getConnection();
+	var responseTrackObj = {};//ERROR, STATUS
+
+	
+	var query = "SELECT DISTINCT PAYMENT_ID, SALES_ORG FROM \"AAPL_APP\".\"apple.gbi.finance.ca.ca_tax_units.db::CA_ENRICH_LOAD.TAB\" WHERE PAY_KEY IN ("+pay_keys.join(",")+") AND STANDALONE_FLG='X' OR FCN_FLG='X' ";
+	var pcall = conn.prepareStatement(query);
+	pcall.execute();
+	var rs = pcall.getResultSet();
+	var rowsToConfirmFromPD2 = [];
+
+	//Here you parse rs and put it to output
+	var row = {};
+	while (rs.next()) {
+		row = {
+				PAYMENT_ID: rs.getString(1),
+				VKORG: rs.getString(2),
+				UPLDR_DSID: dsid//Current User
+			};
+		rowsToConfirmFromPD2.push(row);
+	}
+	
+	$.trace.error("CA_TU_9SERVCALL||FUNCTION_NAME:::::checkPD2ForAccess - Stand Alone rowsToConfirmFromPD2 >>>:  " + JSON.stringify(rowsToConfirmFromPD2));
+	rs.close();
+	pcall.close();
+	if(rowsToConfirmFromPD2.length){
+		// calling STRATOS service to validate standalone credits
+		var responseFromPD2 = updateStratos(rowsToConfirmFromPD2);
+		$.trace.error("CA_TU_9SERVCALL||FUNCTION_NAME:::::checkPD2ForAccess - Result from stratos call to PD2 v1.11>>>>" + JSON.stringify(responseFromPD2));
+		
+		if(responseFromPD2.STATUS != "SUCCESS"){
+			responseTrackObj = responseFromPD2;
+			return responseTrackObj;
+		}
+		responseFromPD2 = JSON.parse(responseFromPD2.BODY);
+		
+		var header = responseFromPD2["EspServiceResponse"]["espResponseHeader"];
+		var payload = responseFromPD2["EspServiceResponse"]["espResponsePayload"];
+		
+		if(header["statusCD"] != "OK"){
+//			$.trace.error("CA9SERVCALL||FUNCTION_NAME:::::checkPD2ForAccess - Error while confirming from STRATOS: " + JSON.stringify(header));
+			responseTrackObj.ERROR = "ERROR " + header["exceptionMessage"] + ", contact STRATOS for more with espGuid: " + header["espGuid"];
+			responseTrackObj.STATUS = "ERROR..FAILED" + header["statusCD"];
+//			$.response.setBody(JSON.stringify(responseTrackObj));
+			return responseTrackObj;
+		}else{
+			var responseFromStratos = payload["body"]["ZAppUserAuthCheckResponse"];
+			var failureObjs = [];
+			for(var i=0; i<responseFromStratos.length; i++){
+				var o = responseFromStratos[i]["ZvcaDsidRes"];
+				if(o.Status != "S"){
+					var individualMsg = username + " - " + o.Message;
+					// As only current user can send this request now, only 1 name should be shown in UI..to make it easy to understand for them.
+					if(failureObjs.indexOf(individualMsg) == -1){
+						failureObjs.push(individualMsg);
+					}
+				}
+			}
+			if(failureObjs.length){
+				// responseTrackObj.ERROR = "DSID(s) " + failureObjs.join(", ") + " don't have access for their respective salesOrg.";
+				responseTrackObj.ERROR = failureObjs.join("; ");
+				responseTrackObj.STATUS = "ERROR..FAILED";
+				return responseTrackObj;
+			}
+		}
+	}
+	return responseTrackObj;
+}
+
+/**
+ * PD2 calls through STRATOS
+ * Approval tab approval additional functionality
+ * SIMULATION tab submit additional functionality
+ */
+function checkPD2ForAccessForApprovalTab(rowsToConfirmFromPD2, savedDSID2UserName){
+	var responseTrackObj = {};//ERROR, STATUS
+	
+	if(rowsToConfirmFromPD2.length){
+		// calling STRATOS service to validate standalone credits
+		var responseFromPD2 = updateStratos(rowsToConfirmFromPD2);
+		$.trace.error("CA_TU_9SERVCALL||FUNCTION_NAME:::::checkPD2ForAccessForApprovalTab - Result from stratos call to PD2 v1.11>>>>" + JSON.stringify(responseFromPD2));
+		
+		if(responseFromPD2.STATUS != "SUCCESS"){
+			responseTrackObj = responseFromPD2;
+			return responseTrackObj;
+		}
+		responseFromPD2 = JSON.parse(responseFromPD2.BODY);
+		
+		var header = responseFromPD2["EspServiceResponse"]["espResponseHeader"];
+		var payload = responseFromPD2["EspServiceResponse"]["espResponsePayload"];
+		
+		if(header["statusCD"] != "OK"){
+//			$.trace.error("CA9SERVCALL||FUNCTION_NAME:::::checkPD2ForAccessForApprovalTab - Error while confirming from STRATOS: " + JSON.stringify(header));
+			responseTrackObj.ERROR = "ERROR " + header["exceptionMessage"] + ", contact STRATOS for more with espGuid: " + header["espGuid"];
+			responseTrackObj.STATUS = "ERROR..FAILED" + header["statusCD"];
+			return responseTrackObj;
+		}else{
+			var responseFromStratos = payload["body"]["ZAppUserAuthCheckResponse"];
+			var failureObjs = [];
+			for(var i=0; i<responseFromStratos.length; i++){
+				var o = responseFromStratos[i]["ZvcaDsidRes"];
+				if(o.Status != "S"){
+					var userName = savedDSID2UserName[Number(o.Dsid)] || savedDSID2UserName[o.Dsid] || o.Dsid;
+					var individualMsg = userName + " - " + o.Message;
+					// reduced duplicates for UI to display
+					if(failureObjs.indexOf(individualMsg) == -1){
+						failureObjs.push(individualMsg);
+					}
+				}
+			}
+			if(failureObjs.length){
+				$.trace.error("CA_TU_9SERVCALL||FUNCTION_NAME:::::checkPD2ForAccessForApprovalTab - Some DSIDs don't have permission to submit. Message: " + JSON.stringify(failureObjs));
+				responseTrackObj.ERROR = failureObjs.join("; ");
+				responseTrackObj.STATUS = "ERROR..FAILED";
+				return responseTrackObj;
+			}
+		}
+	}
+	return responseTrackObj;
+}

@@ -1,0 +1,14 @@
+with all_scores as (
+  select
+    exam_id,
+    min(score) as min_score,
+    max(score) as max_score
+  from exams
+  group by exam_id
+)
+select
+  exams.student_id
+from exams
+inner join all_scores on exams.exam_id = all_scores.exam_id
+group by student_id
+having max(case when score = min_score or score = max_score then 1 else 0 end) = 0

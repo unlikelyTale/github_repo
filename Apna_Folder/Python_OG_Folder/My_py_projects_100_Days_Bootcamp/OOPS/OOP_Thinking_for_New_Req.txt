@@ -1,0 +1,144 @@
+Here's a step-by-step process to go from "a requirement" to actual classes, variables, and methods — using your own Higher-Lower game data as the running example.
+
+## Step 1: Find the nouns — these become candidate classes
+
+Read your requirement and underline every **noun** — a person, place, or thing that has data associated with it. Ignore nouns that are just single values with no behavior.
+
+**Your Higher-Lower game requirement:** "Compare two contestants' follower counts and track the player's score."
+
+Nouns: *contestant, follower count, player, score, game*
+
+Not every noun becomes a class. Ask for each one: **"Does this thing have its own data AND its own behavior, or is it just a single fact?"**
+- `follower_count` → just a number, belongs *inside* something else. Not a class.
+- `contestant` → has multiple pieces of data (name, follower_count, description, country) that travel together. **Candidate class.**
+- `player`/`score` → score is just a number that changes over time, tied to a game session. Could live inside a `Game` class rather than being its own class.
+- `game` → manages the overall flow (picking contestants, tracking score, checking win/lose). **Candidate class.**
+
+## Step 2: For each candidate class, separate "what it knows" from "what it does"
+
+This is the core split: **attributes (variables) = what it knows. Methods = what it does.**
+
+For `Contestant`:
+- **Knows:** name, follower_count, description, country → these become `__init__` parameters and `self.` attributes
+- **Does:** ...does it actually *do* anything on its own? If all you ever do is read its data, it might just need attributes and no real methods beyond maybe a nice string representation.
+
+```python
+class Contestant:
+    def __init__(self, name, follower_count, description, country):
+        self.name = name
+        self.follower_count = follower_count
+        self.description = description
+        self.country = country
+```
+
+For `Game`:
+- **Knows:** current score, the two contestants being compared, the full pool of contestants to choose from
+- **Does:** pick a new contestant, compare scores, check if the player's guess was right, update the score
+
+```python
+class Game:
+    def __init__(self, contestant_pool):
+        self.contestant_pool = contestant_pool
+        self.score = 0
+        self.current_contestant = None
+        self.next_contestant = None
+
+    def start_round(self):
+        self.current_contestant = random.choice(self.contestant_pool)
+        self.next_contestant = random.choice(self.contestant_pool)
+
+    def check_guess(self, player_guess):
+        # player_guess is "higher" or "lower"
+        correct = (
+            (player_guess == "higher" and self.next_contestant.follower_count > self.current_contestant.follower_count)
+            or
+            (player_guess == "lower" and self.next_contestant.follower_count < self.current_contestant.follower_count)
+        )
+        if correct:
+            self.score += 1
+        return correct
+```
+
+## Step 3: The test for "is this a method or just a loose function?"
+
+Ask: **"Does this behavior need access to the object's own data (`self`) to do its job?"**
+
+- `check_guess()` needs `self.current_contestant` and `self.next_contestant` → yes, it's a method, it belongs on `Game`.
+- Something like "format a number as 630 → '630M'" doesn't need any object's internal state — it just transforms whatever input you give it. That can stay a plain function, or even a `@staticmethod` if it conceptually belongs with the class but doesn't touch `self`.
+
+```python
+@staticmethod
+def format_followers(count):
+    return f"{count}M"
+```
+
+## Step 4: The test for "should this be its own class, or just an attribute?"
+
+Ask: **"Will I ever need more than one of these, with its own independent state?"**
+
+- You'll have **many** `Contestant` objects (one per person in your data) → definitely its own class.
+- You'll typically only have **one** `Game` running at a time per play session → still worth being a class, since it bundles related state and behavior, but it's a closer call. If there were truly nothing to bundle, it could've stayed as loose variables and functions.
+
+## Step 5: Watch for "god objects" — cramming everything into one class
+
+A common mistake once people learn OOP is making **one giant class** that does everything (`class HigherLowerGame: def load_data(), def pick_contestant(), def print_logo(), def check_input(), def save_score_to_file()...`). This defeats the purpose.
+
+**Better split by responsibility:**
+- `Contestant` — holds one person's data
+- `Game` — manages the current round, score, comparisons
+- (Maybe) `ContestantRepository` or just a plain function `load_contestants()` — handles loading the raw data into `Contestant` objects, separate from game logic
+
+Each class should have **one clear job**. This is sometimes called the "Single Responsibility Principle" — if you're struggling to describe a class in one sentence without using "and," it's probably doing too much.
+
+## Step 6: Wire it together
+
+```python
+import random
+
+class Contestant:
+    def __init__(self, name, follower_count, description, country):
+        self.name = name
+        self.follower_count = follower_count
+        self.description = description
+        self.country = country
+
+
+class Game:
+    def __init__(self, contestant_pool):
+        self.contestant_pool = contestant_pool
+        self.score = 0
+        self.current = random.choice(contestant_pool)
+        self.next = random.choice(contestant_pool)
+
+    def play_round(self, guess):
+        correct = (
+            (guess == "a" and self.current.follower_count > self.next.follower_count) or
+            (guess == "b" and self.next.follower_count > self.current.follower_count)
+        )
+        if correct:
+            self.score += 1
+            self.current = self.next
+            self.next = random.choice(self.contestant_pool)
+        return correct
+
+
+data = [
+    {"name": "Cristiano Ronaldo", "follower_count": 630, "description": "Footballer", "country": "Portugal"},
+    {"name": "Selena Gomez", "follower_count": 430, "description": "Singer", "country": "USA"},
+]
+contestants = [Contestant(**d) for d in data]
+
+game = Game(contestants)
+print(game.current.name, "vs", game.next.name)
+```
+
+## Quick checklist you can run through for any new requirement
+
+1. **List the nouns** in the requirement.
+2. **Cross out nouns that are just single values** with no grouped data or behavior.
+3. **For each remaining noun**, write down: what does it *know* (→ attributes), what does it *do* (→ methods).
+4. **If a behavior doesn't touch an object's own data**, it probably shouldn't be a method on that class — make it a plain function or `@staticmethod`.
+5. **If you'll only ever have one of something and it has no real behavior of its own**, it might not need to be a class at all — plain variables are fine.
+6. **If a class's job can't be summarized in one short sentence**, split it into smaller classes.
+
+Want to try this process yourself on a different requirement — maybe rewrite the password generator or the Love Calculator into classes — and I'll check your class/attribute/method split?

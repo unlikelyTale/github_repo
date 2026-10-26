@@ -1,0 +1,72 @@
+def my_function(something):
+    ## First do this with something
+    ## Then do this with something
+    ## Finally do this with something
+    pass
+
+my_function(123)
+
+## Here something is parameter which is the variable used for the data coming to the function 
+## and 123 is the argumnet (actual data passed to the func)
+
+
+
+# Docstrings in func
+
+def func_with_explanation() -> None:
+    """ 1. Docstrings are always written in the first line after function call
+        2. When calling the function if uou hover over it you will see this,
+        3. These 3 doubl quotes allow us to write multi line strings."""
+    pass
+
+func_with_explanation()
+
+----------------------------------------------------------------------------
+Functions have their own type in Python, just like int, str, or list do. Since they're regular objects, they can be stored in variables, put into lists or dicts, passed as arguments to other functions, and returned from functions — this is often called "functions are first-class citizens" in Python.
+
+
+## The function object — created on the heap
+
+When Python executes `def multiply(f_num, s_num): ...`, it creates a **function object** — this contains the compiled bytecode, default arguments, `__name__`, and so on. Like virtually all Python objects (lists, dicts, class instances, function objects), this lives on the **heap**.
+
+```python
+def multiply(f_num, s_num):
+    return f_num * s_num
+
+print(id(multiply))   # a heap memory address, same idea as id() on a list
+```
+
+The name `multiply` in your current scope is just a **reference/pointer** to that heap object — exactly like how `arr = [1,2,3]` makes `arr` a reference to a list object on the heap, which we covered earlier. The `def` statement runs **once**, at the point Python reads it, and creates the object then — not each time the function is called.
+
+## What happens on the call stack — frames, not the function object
+
+When you *call* `multiply(4, 5)`, Python pushes a **new stack frame** onto the call stack. This frame holds:
+- the local variables for that call (`f_num=4`, `s_num=5`)
+- the return address (where to resume execution in the caller once this call finishes)
+- a reference back to the function object (not a copy of it)
+
+The stack frame is temporary — created when the call starts, destroyed when it returns. The function object on the heap is untouched by this; it just gets *referenced* by each frame that calls it, and the same single function object is reused for every call.
+
+## Why this matters for recursion
+
+This is exactly why recursion costs O(depth) memory, which we discussed with naive Fibonacci: each recursive call creates a **new stack frame** (with its own local `n`, its own return address), even though they're all calls to the **same single function object** on the heap. You're not duplicating the function's code every time you recurse — you're duplicating the frame that tracks "where am I in this particular call, with these particular argument values."
+
+## Quick summary
+
+| What | Where it lives | When created |
+|---|---|---|
+| Function object (code, name, defaults) | Heap | Once, when `def` executes |
+| Stack frame (locals, return address) | Call stack | Fresh one each time the function is **called** |
+
+So: `def` → heap object, created once. Each **call** → a new, temporary stack frame, which references that same heap object — not a new copy of the function itself.
+
+
+
+
+
+
+
+
+
+
+

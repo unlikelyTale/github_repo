@@ -1,0 +1,49 @@
+--BANKING Dataset
+Customers
+Accounts
+Products
+Employees
+Transactions
+Branch
+
+create table customers
+(
+	first_name varchar(20) not null,
+	last_name  varchar(20),
+	cust_id    int primary key,
+	acc_no 	   int,
+	phone_no   int unique,
+	dob        date,
+	address    varchar(200),
+	is_active  varchar(10) check(is_active in ('Active','Inactive'))
+);
+
+select * from customers;
+
+truncate table customers;
+
+alter table customers rename column id to cust_id;
+alter table customers rename to customers_new;
+alter table customers_new rename to customers;
+alter table customers alter column phone type bigint;
+
+rename column
+rename table name 
+modify data type
+add a column
+remove a column
+
+drop table customers;
+
+
+insert into customers values('Ankit',null,1,234,333444,'04-23-2003','','Active');
+insert into customers values('Anki',null,2,234,33344,'04-23-2003','','Active');
+insert into customers values('Ant',null,3,234,33444,'04-23-2003','','Active');
+insert into customers values('A',null,4,234,335444,'04-23-2003','','Active');
+
+rollback;
+
+
+
+
+

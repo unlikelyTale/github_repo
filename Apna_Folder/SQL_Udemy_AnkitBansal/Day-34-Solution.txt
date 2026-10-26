@@ -1,0 +1,16 @@
+select
+  company,
+  avg(salary)
+from
+  (
+    select
+      *,
+      row_number() over (partition by company order by salary) as rn,
+      count(1) over (partition by company) as total_cnt
+    from
+      employee
+  ) a
+where
+  rn between total_cnt * 1.0 / 2 and total_cnt * 1.0 / 2 + 1
+group by
+  company;

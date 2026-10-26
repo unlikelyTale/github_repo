@@ -1,0 +1,43 @@
+hana.PN6_p_c_ICA_ADV_SRCH_DWNLD
+hana.PN6_p_c_ICA_BSEG_LD
+hana.PN6_p_c_ICA_BSEG_QTRLY_DEL
+hana.PN6_p_c_ICA_CMR_LD
+hana.PN6_p_c_ICA_CMR_POST_STAT
+hana.PN6_p_c_ICA_CRED_ALLOC
+hana.PN6_p_c_ICA_CRED_ALLOC_ADHOC
+hana.PN6_p_c_ICA_CRT_LD
+hana.PN6_p_c_ICA_DEL_WRK
+hana.PN6_p_c_ICA_EDIT_ACT
+hana.PN6_p_c_ICA_REB_LD
+hana.PN6_p_c_ICA_STNDALONE_FCN_CRED_ALLOC
+hana.PN9_p_c_ICA_BSEG_LD
+hana.PN9_p_c_ICA_DEL_WRK
+
+
+
+hana.PN6_p_c_ICA_REB_LD -
+
+Source - "AAPL_APP"."apple.gbi.finance.rebate::REBATE_BPC_DATA.TAB"
+Target - "AAPL_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_ENRICH_LOAD.TAB"
+
+hana.PN6_p_c_ICA_CRT_LD - 
+
+Source - "AAPL_APP".apple.gbi.finance.ca.inv_ref.db::wrk.TGT_CRT
+Target - "AAPL_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_ENRICH_LOAD.TAB"
+
+
+User Uploads - 
+
+"AAPL_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_UPLOAD_VALID.TAB"
+"AAPL_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_ENRICH_LOAD.TAB"
+
+Common - 
+
+"GBI_SDA_OPS"."apple.gbi.finance.ca.ca_tax_units.db::CA_ENRICH_LOAD.TAB"
+"SEM_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_ALLOC_CRED.TAB"
+"SEM_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_SIMLATE_PENDING_APPRVL.TAB"
+"SEM_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_APPRVR_APPRVD.TAB"
+"SEM_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_PD2_FL_GEN.TAB"
+"SEM_APP"."apple.gbi.finance.ca.ca_tax_units.db::CA_CMR_DET.TAB"
+
+

@@ -1,0 +1,8 @@
+2026-05-12 16:50:47,505 - INFO - Attempting to divide 10 by 2
+2026-05-12 16:50:47,505 - DEBUG - Division successful: 5.0
+2026-05-12 16:50:47,505 - INFO - Attempting to divide 10 by 0
+2026-05-12 16:50:47,506 - ERROR - Division by zero error occurred
+2026-05-12 16:51:07,512 - INFO - Attempting to divide 10 by 5
+2026-05-12 16:51:07,513 - DEBUG - Division successful: 2.0
+2026-05-12 16:51:07,513 - INFO - Attempting to divide 10 by 0
+2026-05-12 16:51:07,513 - ERROR - Division by zero error occurred

@@ -1,0 +1,3 @@
+select userid from purchase_history
+group by userid
+having count(distinct purchasedate)>1 and count(productid)=count(distinct productid);
