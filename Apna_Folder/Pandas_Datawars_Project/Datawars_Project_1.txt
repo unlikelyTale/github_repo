@@ -1,0 +1,149 @@
+# import pandas library
+import pandas as pd
+
+# import pandas and read `covid.csv` file
+df = pd.read_csv('covid.csv',index_col =[0] )
+df.head()
+
+# Get the shape of the df dataframe
+df.shape
+
+# find the data types of the columns
+df.dtypes
+#df.index.dtype
+
+# find the minimum and maximum values of the columns 'total_cases'.
+df['total_cases'].min()
+#df['total_cases'].max()
+
+
+# find the total cases of all the countries.
+df['total_cases'].sum()
+
+
+# find the mean of new cases.
+df['new_cases'].mean()
+
+
+# Selecting values from a Dataframe using indexing.
+df1 = df[['continent','location']]
+df1.head()
+
+
+# Drop below columns from the Dataframe
+# ['iso_code', 'new_cases_smoothed', 'new_deaths_smoothed', 'total_cases_per_million', 'new_cases_per_million', 'new_cases_smoothed_per_million', 'total_deaths_per_million', 'new_deaths_per_million', 'new_deaths_smoothed_per_million']
+df.drop(['iso_code', 'new_cases_smoothed', 'new_deaths_smoothed', 'total_cases_per_million', 'new_cases_per_million', 'new_cases_smoothed_per_million', 'total_deaths_per_million', 'new_deaths_per_million', 'new_deaths_smoothed_per_million'], axis=1, inplace=True)
+
+
+
+#  Adding More rows to a Dataframe.
+df.head()
+new_data = {'continent': ['Africa'], 'location': ['Zimbabwe'], 'date': ['2022-12-07'], 'total_cases': [259356.0], 'new_cases': [192.0], 'total_deaths': [5622.0], 'new_deaths': [2.0], 'population_density': [42.729], 'median_age': [19.6], 'aged_65_older': [2.822], 'aged_70_older': [1.845], 'gdp_per_capita': [1899.767], 'cardiovasc_death_rate': [307.846], 'diabetes_prevalence': [1.85], 'life_expectancy': [61.55], 'population': [16320539.0]}
+new_df = pd.DataFrame(new_data)
+df = pd.concat([df, new_df],axis = 0, ignore_index=True)
+
+
+# Updating the value of a specific cell in the COVID-19 dataset.
+df.head()
+df.loc[166620,'total_cases'] = 259357.0
+df.loc[166620,'total_cases']
+
+
+# Updating values in a specific column of the COVID-19 dataset.
+df.loc[[166618,166619],'total_cases'] = [259357.0,259358.0]
+df.loc[[166618,166619],'total_cases']
+
+
+
+# Removing Rows from a DataFrame
+
+df.drop([166619, 166620],axis = 0, inplace=True)
+
+
+
+# Using .loc to select rows based on a condition.
+filt = df['total_cases'] > 1000000.0
+type(list(filt))
+df_1m = df.loc[list(filt)]
+df_1m.head()
+
+
+
+# Using .iloc to select specific columns and rows.
+df.head()
+df_cases_death = df.iloc[[5168,5172,163703],[3,5]] 
+df_cases_death.head()
+
+
+
+
+
+# Sorting COVID-19 data in ascending order.
+df_sorted = df.sort_values('total_cases',ascending = True)
+
+
+# Sorting COVID-19 data in descending order.
+df_sorted_desc = df.sort_values('total_cases',ascending = False)
+
+
+
+# Sorting COVID-19 data by multiple columns.
+df_sorted_multi = df.sort_values(['total_cases','total_deaths'],ascending = [False,True])
+
+
+
+
+# Adding New Columns with Arithmetic Operations.
+df['total_cases_population_density'] = df['total_cases']/df['population'] 
+df.head()
+
+
+# Using Vectorized Operations to Update a Column.
+df['total_cases_population_density'] = df['total_cases_population_density']*1000
+
+
+# Removing columns with del statement.
+del df['total_cases_population_density']
+
+
+# Rename the columns.
+df.rename(columns={'total_cases': 'Total Cases', 'total_deaths': 'Total Deaths'},inplace = True)
+
+
+
+# Filtering COVID-19 data using boolean indexing.
+filt_india_china = (df['location'] == 'India') | (df['location'] == 'China')
+df_india_china = df.loc[list(filt_india_china)]
+filt_range = (df['new_cases'] >= 100000) & (df['new_cases'] <= 200000)
+df_range = df.loc[list(filt_range)]
+filt_greater_new_cases = df['new_cases'] >= 10000
+df_greater_new_cases = df.loc[list(filt_greater_new_cases)]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
