@@ -1,0 +1,555 @@
+.
+├── live-session-recordings
+│   ├── 01. Live Session recording-10th June 2023- Success Story of Apurva Sinha.mp4
+│   ├── 02. Apache Spark Internals 17th June 2023.mp4
+│   ├── 03. 24th June 2023 - Top 15 Career Related Frequently Asked Questions.mp4
+│   ├── 04. 1st July Top 15 Career Related Frequently Asked Questions..mp4
+│   ├── 05. 8th July 2023- Roadmap to become a highly skilled big data expert in 2023.mp4
+│   ├── 06. Success story-Journey of Vijay Nyayapati - 15th July 2023.mp4
+│   ├── 07. Big Data The Big Picture - In Layman's Term 22nd July 2023.mp4
+│   ├── 08. Linkedin Profile Building 29th July.mp4
+│   ├── 09. Career counselling - Top 20 questions 5th August 2023.mp4
+│   ├── 10. Career Counselling -Top 20 Questions 12th August.mp4
+│   ├── 11. Career Counselling -Top 20 Questions 19th August.mp4
+│   ├── 12. Success Story of VijayS  2nd September 2023.mp4
+│   ├── 13.  Career counselling - Top 20 questions 9th September 2023.mp4
+│   ├── 14. Career counselling - Top 20 questions 16th September 2023.mp4
+│   ├── 15. Roadmap for success with Ultimate Big Data Program. 23rd Sep 2023.mp4
+│   ├── 16. Success Story of Samraddhi Gupta 30th September 2023.mp4
+│   ├── 17.  LinkedIn Profile Building 14th October 2023.mp4
+│   ├── 18. Recap of last Linkedin Session  & Queries  21st October 2023.mp4
+│   ├── 19. Success story-Journey of Ankur Bhattacharya 28th October 2023.mp4
+│   ├── 20. Career counselling - Top 20 questions 4th November 2023.mp4
+│   ├── 21. Career counselling - Top 20 questions 11th November 2023.mp4
+│   ├── 22. How to Optimize your Naukri Profile to get more Interview calls 18th Nov 2023.mp4
+│   ├── 23. Session on Interview Readiness 25th Nov 2023.mp4
+│   ├── 24. Sumit Sir's special session exclusively for selected batches 25th Nov.mp4
+│   ├── 25. How to make ATS Compliant Resume 2nd Dec 2023.mp4
+│   ├── 26. Success story of Dhruv Dubey with Sumit Sir - 9th Dec 2023.mp4
+│   ├── 27.  How to get more interview calls.mp4
+│   ├── 28. Career counselling - Top 20 questions. 23rd Dec 2023.mp4
+│   ├── 29. 3 Milestones to achieve Success - 6th Jan 2024.mp4
+│   ├── 30. Career Counseling - Top 20 questions 13th Jan 2024.mp4
+│   ├── 31. Career Counseling - Top 20 questions. 20th Jan 2024.mp4
+│   ├── 32. Success story of Manoj Kumar KM - 27th Jan 2024.mp4
+│   ├── 33. Big Data - How it all started and what is the current trends and advancements in this fast evolving and in-demand field. 3rd Feb 2024.mp4
+│   ├── 34. Get Insights about Data Modelling - 10th Feb 2024.mp4
+│   ├── 35. Career Counseling - Top 20 questions - 17th Feb 2024.mp4
+│   ├── 36. Data Modeling in Detail 24th Feb 2024.mp4
+│   └── 37. Success Story of Soumya Ranjan Parida 2nd March 2024.mp4
+├── milestone-1-interview-questions-spark
+│   ├── 01. Estimating Cluster Resources.mp4
+│   ├── 02. Managerial Round Interview Questions.mp4
+│   ├── 03. Important Interview Questions on Spark Architecture.mp4
+│   ├── 04. Interview Questions on Internal Working of Spark-Submit.mp4
+│   ├── 05. Spark Project Related Interview Questions.mp4
+│   ├── 06. 8 Important PySpark Coding Questions .mp4
+│   ├── 07. 8 Important Pyspark Coding Questions Continuation.mp4
+│   ├── 08. 20 Most Asked Interview Questions .mp4
+│   ├── 09. 20 Most Asked Interview Questions Continuation.mp4
+│   └── 10. Milestone 1: Running Notes.pdf
+├── milestone-2-interview-questions-azure
+│   ├── 01. Session 1.mp4
+│   ├── 02. Session 2.mp4
+│   ├── 03. Session 3.mp4
+│   ├── 04. ADF Interview Questions - Session 1.mp4
+│   ├── 05. ADF Interview Questions - Session 2.mp4
+│   └── 06. Milestone 2: Running Notes.pdf
+├── module-1-data-structures-and-algorithms-let-s-think-logically
+│   ├── 01. Running Notes.pdf
+│   ├── 02. DSA Session 1 - Introduction.mp4
+│   ├── 03. DSA Session 2 - Time Complexity.mp4
+│   ├── 04. DSA Session 3 - Arrays.mp4
+│   ├── 05. DSA Session 4 - Arrays Continuation.mp4
+│   ├── 06. DSA Session 5 - Real Life Application.mp4
+│   └── 07. DSA Session 6 - Real Life Application Continuation.mp4
+├── module-2-data-structures-and-algorithms-arrays
+│   ├── 01. Data Structures & Algorithm - Module 2 Running Notes.pdf
+│   ├── 02. DSA Session 7 - Two sum Problem.mp4
+│   ├── 03. DSA Session 8 - Leetcode Single Number.mp4
+│   ├── 04. DSA Session 9 - Majority Element.mp4
+│   ├── 05. DSA Session 10 - Best Time to Buy and Sell Stock.mp4
+│   ├── 06. DSA Session 11 - Best Time to Buy and Sell Stock Continuation.mp4
+│   ├── 07. DSA Session 12 - Remove Duplicates from Sorted Array.mp4
+│   ├── 08. DSA Session 13 - Rotate Array.mp4
+│   ├── 09. DSA Session 14 - Maximum Subarray.mp4
+│   ├── 10. DSA Session 15 - Zero's and One's.mp4
+│   ├── 11. DSA Session 16 - Leaders in Array.mp4
+│   ├── 12. DSA Session 17 - Max Consecutive Ones.mp4
+│   └── 13. DSA Session 18 - Merge Sorted Array.mp4
+├── module-3-data-structures-and-algorithms-linkedlist
+│   ├── 01. Data Structures & Algorithm - Module 3 Running Notes.pdf
+│   ├── 02. DSA Session 19 .mp4
+│   ├── 03. DSA Session 20 .mp4
+│   ├── 04. DSA Session 21.mp4
+│   ├── 05. DSA Session 22.mp4
+│   ├── 06. DSA Session 23.mp4
+│   └── 07. DSA Session 24.mp4
+├── resume-linkedIn-naukri-profile-building
+│   ├── 01. Downloadable Resources - 01. Interview calls.zip
+│   ├── 02. Resume Building - Session 1.mp4
+│   ├── 03. Resume Building - Session 2.mp4
+│   ├── 04. Resume Building - Session 3.mp4
+│   ├── 05. Sample Resume 1.pdf
+│   ├── 06. Sample Resume 2.pdf
+│   ├── 07. LinkedIn Profile Building.mp4
+│   ├── 08. Naukri Profile Building.mp4
+│   └── 09. Running Notes.pdf
+├── week1-understanding-big-data-the-big-picture.
+│   ├── 01. Course Introductory Video.mp4
+│   ├── 02. Getting Started with Week 1.mp4
+│   ├── 03. Introduction to Big Data.mp4
+│   ├── 04. Hadoop Overview.mp4
+│   ├── 05. Cloud and its Advantages.mp4
+│   ├── 06. Understanding Apache Spark at a High-Level.mp4
+│   ├── 07. Database Vs Data Warehouse Vs Data Lake.mp4
+│   ├── 08. Big Data - The Big Picture.mp4
+│   ├── 09. Hadoop Distributed File System - HDFS Architecture.mp4
+│   ├── 10. Role of Data Engineers.mp4
+│   ├── 11. Week 1 Running Notes.pdf
+│   ├── 12. Week 1 Summary Document.pdf
+│   └── 13. Winding Up! See you in the Next Week.mp4
+├── week2-distributed-storage-data-lake
+│   ├── 01. Getting Started with Week 2.mp4
+│   ├── 02. HDFS Overview.mp4
+│   ├── 03. About Practice Labs.mp4
+│   ├── 04. Linux Commands - cd & ls.mp4
+│   ├── 05. More Linux Commands.mp4
+│   ├── 06. HDFS Commands.mp4
+│   ├── 07. More About Practice Lab.mp4
+│   ├── 08. HDFS Vs Cloud Data Lake.mp4
+│   ├── 09. Getting Started with Distributed Processing .mp4
+│   ├── 10. Week 2 Running Notes.pdf
+│   ├── 11. Week 2 Summary Document.pdf
+│   ├── 12. Steps to SSH in Windows.pdf
+│   ├── 13. Week 2 : Frequently Asked Questions.pdf
+│   ├── 14. Weekly Assignment .pdf
+│   ├── 15. Assignment Solution.pdf
+│   └── 16. Winding Up! See you in the Next Week.mp4
+├── week3-introducing-distributed-processing-spark
+│   ├── 01. Distributed Processing - Program Jar Files (Executing MapReduce Jar ).pdf
+│   ├── 02. Week 3 : Reference Jupyter Notebooks - 01. Week3_Notebooks.zip
+│   ├── 03. Getting Started with Week 3.mp4
+│   ├── 04. Distributed Processing Continuation.mp4
+│   ├── 05. Changing the Number of Reducers.mp4
+│   ├── 06. Use Case 1 - Sensor Data Example.mp4
+│   ├── 07. Real-time Industry Use Case of Distributed Processing.mp4
+│   ├── 08. Distributed Computing Demo .mp4
+│   ├── 09. Distributed Computing Demo Continuation.mp4
+│   ├── 10. Getting to Know Apache Spark.mp4
+│   ├── 11. Apache Spark Vs Databricks.mp4
+│   ├── 12. Spark Execution Plan.mp4
+│   ├── 13. Word Count Example in Apache Spark.mp4
+│   ├── 14. Week 3 Running Notes.pdf
+│   ├── 15. Summary Document .pdf
+│   ├── 16. Week 3 : Frequently Asked Questions.pdf
+│   ├── 17. Weekly Assignment .pdf
+│   ├── 18. Assignment Solution.pdf
+│   └── 19. Winding Up! See you in the Next Week.mp4
+├── week4-apache-spark-core-api
+│   ├── 01. Week 4 : Reference Jupyter Notebooks - 01. Week4_notebooks.zip
+│   ├── 02. Getting Started with Week 4.mp4
+│   ├── 03. Python Basics.mp4
+│   ├── 04. Spark Usecase 1 - Orders Data.mp4
+│   ├── 05. Spark Core APIs - RDD.mp4
+│   ├── 06. More on Spark Parallelize.mp4
+│   ├── 07. More Spark Transformations.mp4
+│   ├── 08. Spark DAG Visualization | reduce Vs reduceByKey.mp4
+│   ├── 09. reduceByKey Vs groupByKey.mp4
+│   ├── 10. Spark Join.mp4
+│   ├── 11. Broadcast Joins.mp4
+│   ├── 12. Repartition Vs Coalesce.mp4
+│   ├── 13. Cache .mp4
+│   ├── 14. Week 4 Running Notes.pdf
+│   ├── 15. Summary Document .pdf
+│   ├── 16. Weekly Assignment .pdf
+│   ├── 17. Assignment Solution.pdf
+│   └── 18. Winding Up! See you in the Next Week.mp4
+├── week5-getting-started-with-higher-level-apis-dataframes-spark-sql
+│   ├── 01. Week 5 : Reference Jupyter Notebooks - 01. Week5_Notebooks.zip
+│   ├── 02. Getting Started with Week 5.mp4
+│   ├── 03. Higher Level APIs - Dataframes & Spark SQL.mp4
+│   ├── 04. Understanding Dataframes.mp4
+│   ├── 05. More about Dataframe Reader.mp4
+│   ├── 06. Introducing Spark SQL.mp4
+│   ├── 07. Spark SQL - Managed vs External Tables.mp4
+│   ├── 08. Use Case - Dataframes & Spark SQL.mp4
+│   ├── 09. Getting Started with Spark Optimizations.mp4
+│   ├── 10. Spark Executors.mp4
+│   ├── 11. A Little More on Spark Executors.mp4
+│   ├── 12. Week 5 Running Notes.pdf
+│   ├── 13. Summary Document .pdf
+│   ├── 14. Weekly Assignment .pdf
+│   ├── 15. Assignment Solution.pdf
+│   └── 16. Winding Up! See you in the Next Week.mp4
+├── week6-spark-dataframes-transformations
+│   ├── 01. Week 6 : Reference Jupyter Notebooks - 01. Week6_notebooks.zip
+│   ├── 02. Getting Started with Week 6.mp4
+│   ├── 03. Recap of the Concepts Learnt.mp4
+│   ├── 04. Schema Enforcement.mp4
+│   ├── 05. How to Deal with Date Type.mp4
+│   ├── 06. Read Modes.mp4
+│   ├── 07. Different ways of Dataframe Creation.mp4
+│   ├── 08. Converting RDD to Dataframe.mp4
+│   ├── 09. Nested Schema.mp4
+│   ├── 10. Dataframe Transformations | select Vs selectExpr.mp4
+│   ├── 11. Removal of Duplicates from Dataframe.mp4
+│   ├── 12. Spark Session in Detail.mp4
+│   ├── 13. Week 6 - Summary.mp4
+│   ├── 14. Week 6 Running Notes.pdf
+│   ├── 15. Summary Document .pdf
+│   ├── 16. Weekly Assignment .pdf
+│   ├── 17. Assignment Solution.pdf
+│   └── 18. Winding Up! See you in the Next Week.mp4
+├── week7-apache-spark-caching-in-depth
+│   ├── 01. Week 7 : Reference Jupyter Notebooks - 01. Week7_Notebooks.zip
+│   ├── 02. Getting Started with Week 7.mp4
+│   ├── 03. Spark UI.mp4
+│   ├── 04. Understanding Cache & Persist.mp4
+│   ├── 05. Follow steps given in the Document to use Spark 3 in place of Spark 2.pdf
+│   ├── 06. Cache Practicals.mp4
+│   ├── 07. More on Cache.mp4
+│   ├── 08. Understanding Spark Code Execution based on Parsed | Analyzed | Optimized Logical Plan.mp4
+│   ├── 09. Cache - InMemory Table Cache | Node Local & Process Local.mp4
+│   ├── 10. Caching Spark Table.mp4
+│   ├── 11. Spark Catalog, Managed & External Tables.mp4
+│   ├── 12. Cache Performance .mp4
+│   ├── 13. Understanding Persist.mp4
+│   ├── 14. Week 7 Running Notes.pdf
+│   ├── 15. Summary Document .pdf
+│   ├── 16. Weekly Assignment .pdf
+│   ├── 17. Assignment Solution.pdf
+│   └── 18. Winding Up! See you in the Next Week.mp4
+├── week8-understanding-spark-architecture-aggregate-and-window-functions
+│   ├── 01. Week 8 : Reference Jupyter Notebooks - 01. Week8_Notebooks.zip
+│   ├── 02. Getting Started with Week 8.mp4
+│   ├── 03. Spark On YARN Architecture.mp4
+│   ├── 04. More on Spark Architecture.mp4
+│   ├── 05. Ways of Accessing Columns in PySpark.mp4
+│   ├── 06. Simple Aggregate Functions .mp4
+│   ├── 07. Grouping Aggregations.mp4
+│   ├── 08. Windowing Aggregations.mp4
+│   ├── 09. Understanding Rank, Dense Rank & Row Number.mp4
+│   ├── 10. Understanding Lead and Lag Functions.mp4
+│   ├── 11. Analyzing Log Files .mp4
+│   ├── 12. Continuation of Analyzing Log Files.mp4
+│   ├── 13. Optimization - Pivot Table.mp4
+│   ├── 14. Week 8 Running Notes.pdf
+│   ├── 15. Summary Document .pdf
+│   ├── 16. Weekly Assignment .pdf
+│   ├── 17. Week 8 : Top Best Solutions - 01. Top-Best-Solutions-Week8-Assignment.zip
+│   └── 18. Winding Up! See you in the Next Week.mp4
+├── week9-spark-internals-dataframe-partitions
+│   ├── 01. Program File - Spark Submit - 01. prog1.py
+│   ├── 02. Week 9 : Reference Jupyter Notebooks - 01. Week9_Notebooks.zip
+│   ├── 03. Getting Started with Week 9.mp4
+│   ├── 04. Dataframe Writer API.mp4
+│   ├── 05. PartitionBy Clause .mp4
+│   ├── 06. More on Partition's Performance Benefits.mp4
+│   ├── 07. Understanding Bucketing and its Performance Gains.mp4
+│   ├── 08. Accessing Spark UI using Databricks Community Edition.mp4
+│   ├── 09. Spark Internals.mp4
+│   ├── 10. Continuation of Spark Internals .mp4
+│   ├── 11. Disabling Dynamic Executor Allocation .mp4
+│   ├── 12. Spark-Submit at a High-Level.mp4
+│   ├── 13. Evaluating the Initial Partitions in a Dataframe.mp4
+│   ├── 14. Calculating the Initial Number of Partitions for a Single Non-Splitable file .mp4
+│   ├── 15. Calculating the Initial Number Of Partitions for Multiple Files .mp4
+│   ├── 16. Week 9 Running Notes.pdf
+│   ├── 17. Summary Document .pdf
+│   ├── 18. Weekly Assignment .pdf
+│   ├── 19. Assignment Solution.pdf
+│   ├── 20. Assignment Solution Program Files - 01. question4.py
+│   ├── 21. Assignment Solution Program Files - 02. question6.py
+│   └── 22. Winding Up! See you in the Next Week.mp4
+├── week10-pyspark-optimizations-performance-tuning-1
+│   ├── 01. Week 10 : Reference Jupyter Notebooks - 01. Week10_Notebooks.zip
+│   ├── 02. Internals of groupBy.mp4
+│   ├── 03. Normal Join Vs Broadcast Join.mp4
+│   ├── 04. More on Broadcast Join.mp4
+│   ├── 05. Different types of Joins.mp4
+│   ├── 06. Partition Skew.mp4
+│   ├── 07. 3 Use-cases & Better Optimizations .mp4
+│   ├── 08. Adaptive Query Execution (AQE).mp4
+│   ├── 09. More on Join Types.mp4
+│   ├── 10. Join Strategies.mp4
+│   ├── 11. Optimizing Join of 2 Large Tables - Bucketing.mp4
+│   ├── 12. Week 10 Running Notes.pdf
+│   ├── 13. Summary Document .pdf
+│   ├── 14. Weekly Assignment.pdf
+│   └── 15. Assignment Solution - 01. Week10AssignmentSolutionV1.pdf
+├── week11-pyspark-optimizations-performance-tuning-2
+│   ├── 01. Downloadable Resources - 01. Week11_Notebooks.zip
+│   ├── 02. Memory Management in Apache Spark.mp4
+│   ├── 03. Sort Aggregate Vs Hash Aggregate.mp4
+│   ├── 04. Continuation of Sort Vs Hash Aggregate.mp4
+│   ├── 05. Apache Spark Logical and Physical Plans.mp4
+│   ├── 06. Catalyst Optimizer.mp4
+│   ├── 07. File Formats - Row Based and Column Based.mp4
+│   ├── 08. Continuation of File Formats.mp4
+│   ├── 09. Specialized File Formats - Parquet | Avro | ORC.mp4
+│   ├── 10. Continuation of Specialized File Formats.mp4
+│   ├── 11. Schema Evolution .mp4
+│   ├── 12. Compression Techniques.mp4
+│   ├── 13. Week 11 Running Notes.pdf
+│   ├── 14. Summary Document .pdf
+│   ├── 15. Weekly Assignment.pdf
+│   └── 16. Assignment Solution - 01. Week11Assignment.zip
+├── week12-spark-project-part-1
+│   ├── 01. Lending Club Project Code : Jupyter Notebooks - 01. LendingClub_Project_code.zip
+│   ├── 02. Key Elements of a Project.mp4
+│   ├── 03. Example Problem Statements.mp4
+│   ├── 04. Agile Methodology .mp4
+│   ├── 05. More on Agile Methodology .mp4
+│   ├── 06. Lending Club Project Introduction.mp4
+│   ├── 07. Lending Club Project Continuation.mp4
+│   ├── 08. Lending Club Project: Data Cleaning Session 1.mp4
+│   ├── 09. Lending Club Project: Data Cleaning Session 2.mp4
+│   ├── 10. Lending Club Project: Data Cleaning Session 3.mp4
+│   ├── 11. Lending Club Project: Data Cleaning Session 4.mp4
+│   ├── 12. Week 12 Running Notes.pdf
+│   └── 13. Summary Document.pdf
+├── week13-spark-project-part-2
+│   ├── 01. Lending Club Project Code : Jupyter Notebooks - 01. Week13.zip
+│   ├── 02. Practice Datasets - Project Structuring  - 01. ProjectStructuringDatasets.zip
+│   ├── 03. Project Structuring - Code.pdf
+│   ├── 04. Pytest Code File.pdf
+│   ├── 05. Log4j Code - 01. log4j.properties
+│   ├── 06. Log4j Code - 02. Utils.py
+│   ├── 07. Log4j Code - 03. logger.py
+│   ├── 08. Log4j Code - 04. application_main.py
+│   ├── 09. Understanding Loan Score Calculation Logic.mp4
+│   ├── 10. Processing - Permanent Table Creation on Cleaned Data.mp4
+│   ├── 11. Access Patterns - Quick Access(Old Data) & Slow Access(New Data).mp4
+│   ├── 12. Criteria for Loan Score Calculation .mp4
+│   ├── 13. Identifying the Bad Data .mp4
+│   ├── 14. Segregating the Identified Bad Data from the Normal Data.mp4
+│   ├── 15. Processing and Storing the Final Loan Score .mp4
+│   ├── 16. Virtual Environments | Python | Pip.mp4
+│   ├── 17. Project Structuring & Execution.mp4
+│   ├── 18. Virtual Environment Setup (Python).pdf
+│   ├── 19. Identifying and Writing Unit Test Cases | Fixture | Teardown - Yield.mp4
+│   ├── 20. Fixture to Check if the Calculated Results match Expected Results | Markers.mp4
+│   ├── 21. Parameterized Generic Test Cases.mp4
+│   ├── 22. Implementing Logging Level in Apache Spark.mp4
+│   ├── 23. Week 13 Running Notes.pdf
+│   └── 24. Summary Document.pdf
+├── week14-git-github-cicd
+│   ├── 01. Overview of Git & GitHub.mp4
+│   ├── 02. Git Installation | GitHub Account Creation | Visual Studio Installation.mp4
+│   ├── 03. Git & Visual Studio Code Installation.pdf
+│   ├── 04. Important Git Commands | Scenario 1 - Project Creation through GitHub (Remote).mp4
+│   ├── 05. Scenario 2 - Project Creation through Git (Local).mp4
+│   ├── 06. Branches in Git.mp4
+│   ├── 07. Reverting back to the Previous Code Base.mp4
+│   ├── 08. Scenario 3 : Working on Existing Project (Fork Command).mp4
+│   ├── 09. Git Stash Command.mp4
+│   ├── 10. Handling Merge Conflicts .mp4
+│   ├── 11. Branching Strategy & Stages of CICD .mp4
+│   ├── 12. Deploying and Configuring Jenkins Server.mp4
+│   ├── 13. Branching Structure.mp4
+│   ├── 14. Jenkins Configurations.mp4
+│   ├── 15. Creating Sample Jenkins Pipeline.mp4
+│   ├── 16. Build | Test | Package & Deploy - Jenkins Pipeline for Project.mp4
+│   ├── 17. Continuation of Jenkins Pipeline for Project.mp4
+│   ├── 18. Document: Deploying & Configuring Jenkins Server.pdf
+│   ├── 19. Week 14 Running Notes.pdf
+│   └── 20. Summary Document.pdf
+├── week15-apache-hive
+│   ├── 01. Introduction to Apache Hive.mp4
+│   ├── 02. Apache Hive Practical .mp4
+│   ├── 03. Apache Hive Tables - Managed & External.mp4
+│   ├── 04. Apache Hive External Table.mp4
+│   ├── 05. Hive Optimizations - Partitioning.mp4
+│   ├── 06. Hive Optimizations - Bucketing.mp4
+│   ├── 07. Hive Join Optimizations.mp4
+│   ├── 08. Hive Join Optimizations Continuation.mp4
+│   ├── 09. Hive Transactional Tables | ACID Properties.mp4
+│   ├── 10. Hive Transactional Table Practical .mp4
+│   ├── 11. Insert Only Transactional Table with ACID Properties.mp4
+│   ├── 12. Spark-Hive Integration.mp4
+│   ├── 13. Hive MSCK Repair.mp4
+│   ├── 14. Running Notes.pdf
+│   └── 15. Hive Summary Document.pdf
+├── week16-azure-cloud-fundamentals
+│   ├── 01. Getting Started.mp4
+│   ├── 02. Cloud Fundamentals.mp4
+│   ├── 03. Characteristics Of Cloud.mp4
+│   ├── 04. Categories of Cloud Services.mp4
+│   ├── 05. Cloud Deployment Models.mp4
+│   ├── 06. Steps for Azure Account Creation.mp4
+│   ├── 07. Azure Global Infrastructure : Datacenter | Region.mp4
+│   ├── 08. Azure Global Infrastructure : Availability Zones.mp4
+│   ├── 09. Azure Global Infrastructure : Region pair.mp4
+│   ├── 10. Azure Virtual Machine.mp4
+│   ├── 11. Azure Virtual Machine Scale Set.mp4
+│   ├── 12. Azure Availability Set Vs Availability Zone.mp4
+│   ├── 13. Running Notes.pdf
+│   ├── 14. Summary Document .pdf
+│   └── 15. Winding Up! See you in the Next Week.mp4
+├── week17-azure-storage-and-databricks-fundamentals
+│   ├── 01. orders.csv - 01. orders.csv
+│   ├── 02. Download : Assignment Datasets and Schema File - 01. customers.csv
+│   ├── 03. Download : Assignment Datasets and Schema File - 02. orders.csv
+│   ├── 04. Download : Assignment Datasets and Schema File - 03. Dataframe-Schema.txt
+│   ├── 05. Fundamentals of Azure Storage.mp4
+│   ├── 06. Introduction to Azure Datalake Storage Gen 2.mp4
+│   ├── 07. Continuation of Azure Datalake Storage Gen 2.mp4
+│   ├── 08. Getting Started.mp4
+│   ├── 09. Need for Databricks.mp4
+│   ├── 10. Azure Databricks Cluster & Notebook.mp4
+│   ├── 11. Important Note : The Databricks UI changes often. In case of major changes, the attached document will not be updated by unstable.pdf
+│   ├── 12. Executing Sample Code on Notebook.mp4
+│   ├── 13. Architecture of Databricks.mp4
+│   ├── 14. Databricks Community Edition.mp4
+│   ├── 15. Cleaning the Databricks Resources.mp4
+│   ├── 16. Databricks File System In-depth.mp4
+│   ├── 17. Utility Functions & Wrapper Notebooks.mp4
+│   ├── 18. Databricks Widgets.mp4
+│   ├── 19. Understanding mount() & updateMount().mp4
+│   ├── 20. Databricks CLI.mp4
+│   ├── 21. Running Notes.pdf
+│   ├── 22. Summary Document .pdf
+│   ├── 23. Weekly Assignment .pdf
+│   ├── 24. Assignment Solution.pdf
+│   └── 25. Winding Up! See you in the Next Week.mp4
+├── week18-azure-databricks-delta-lake
+│   ├── 01. Practice Datasets - 01. customers1.csv
+│   ├── 02. Practice Datasets - 02. orders1.csv
+│   ├── 03. 3 Ways of Accessing Storage Account & Azure Key Vault Backed Secret Scope.mp4
+│   ├── 04. Databricks Backed Secret Scope.mp4
+│   ├── 05. Accessing Storage Account using SAS Key & Service Principal.mp4
+│   ├── 06. Understanding Data Lake.mp4
+│   ├── 07. More on Data Lake | ACID Compliance.mp4
+│   ├── 08. Introduction to Delta Lake.mp4
+│   ├── 09. Delta Lake Practical.mp4
+│   ├── 10. Creating Tables on the Data Stored in Delta Lake.mp4
+│   ├── 11. Inserting Data into Delta Table.mp4
+│   ├── 12. Performing Update and Delete on Delta Table.mp4
+│   ├── 13. Applying Constraints & Access History using Time Travel.mp4
+│   ├── 14. Running Notes.pdf
+│   ├── 15. Summary Document .pdf
+│   ├── 16. Weekly Assignment .pdf
+│   └── 17. Assignment Solution - 01. week17_assignment_solution.zip
+├── week19-azure-databricks-delta-engine-delta-architecture
+│   ├── 01. Challenges of 2 tier Architecture & Introduction to Lakehouse Architecture.mp4
+│   ├── 02. Advantages of Databricks Lakehouse Architecture.mp4
+│   ├── 03. Performance Benefits - Data Skipping using Stats.mp4
+│   └── 04. Optimization Technique - Delta Cache.mp4
+├── week20-databricks-unity-catalog
+│   ├── 01. Key Features of Unity Catalog.mp4
+│   ├── 02. Create | Add | Configure Metastore.mp4
+│   ├── 03. Unity Catalog Object Hierarchy Model.mp4
+│   ├── 04. Provisioning Users - SCIM Connector.mp4
+│   ├── 05. Unity Catalog Admin Roles.mp4
+│   ├── 06. More on Unity Catalog Admin .mp4
+│   ├── 07. Metastore Admin.mp4
+│   ├── 08. Workspace Admin & Workspace User.mp4
+│   ├── 09. 3 modes to Grant Cluster Permissions to Workspace Users.mp4
+│   ├── 10. Restricted Cluster Creation with Limited Policies.mp4
+│   ├── 11. Unity Catalog Running Notes.pdf
+│   └── 12. Summary Document .pdf
+├── week21-azure-data-factory-part1
+│   ├── 01. Datasets for Practice - 01. orders_final.csv
+│   ├── 02. Datasets for Practice - 02. customers_final.csv
+│   ├── 03. Datasets for Practice - 03. retaildb.zip
+│   ├── 04. Azure - The Big Picture.mp4
+│   ├── 05. ADF - Creation of Source System.mp4
+│   ├── 06. ADF - Ingesting the Data from Source and Loading to Sink | Database -> ADLS Gen2.mp4
+│   ├── 07. Implementation Steps - Usecase 1.pdf
+│   ├── 08. ADF - More on Data Ingestion | Limitations of ADF.mp4
+│   ├── 09. ADF - Data Transformation using Mapping Data Flow.mp4
+│   ├── 10. Implementation Steps - Usecase 2.pdf
+│   ├── 11. ADF - Ingesting the Data from Blob Storage to Datalake.mp4
+│   ├── 12. ADF - Data Pipeline Solution.mp4
+│   ├── 13. ADF - Productionizing  Data Pipeline.mp4
+│   ├── 14. Implementation Steps - Usecase 3.pdf
+│   ├── 15. Running Notes.pdf
+│   ├── 16. Summary Document .pdf
+│   └── 17. ADF - Assignment Challenge.mp4
+├── week22-azure-data-factory-part2
+│   ├── 01. Datasets for Practice - 01. orders_final.csv
+│   ├── 02. Datasets for Practice - 02. customers_final.csv
+│   ├── 03. Datasets for Practice - 03. retaildb.zip
+│   ├── 04. Datasets for Practice - 04. orders1.csv
+│   ├── 05. Datasets for Practice - 05. order_items.csv
+│   ├── 06. ADF - Ingest Data Using HTTP Connector with Minimum Components | Parametrize Services.mp4
+│   ├── 07. ADF - Ingest Data using HTTP Connector Automatically with Lookup Activity.mp4
+│   ├── 08. ADF -  Triggering the Ingestion Pipeline when an Event Occurs | Key Vault.mp4
+│   ├── 09. ADF -  Pipeline to Ingest Data from Blob Storage to ADLS Gen2.mp4
+│   ├── 10. ADF - Processing Pipeline with Multiple Transformations.mp4
+│   ├── 11. ADF - Populating Azure SQL Database for Data Consumption by the Reporting Team.mp4
+│   ├── 12. ADF - Triggers and Organizing the Pipelines.mp4
+│   ├── 13. Running Notes.pdf
+│   ├── 14. Summary Document.pdf
+│   └── 15. Weekly Assignment.pdf
+├── week23-azure-synapse-analytics
+│   ├── 01. Datasets for Practice - 01. orders.csv
+│   ├── 02. Introduction to Synapse Analytics.mp4
+│   ├── 03. Unified Platform - Data Ingestion | Data Warehousing | Big Data Analytics.mp4
+│   ├── 04. Serverless SQL Pool | OPEN ROWSET.mp4
+│   ├── 05. Practical : External Table Creation.mp4
+│   ├── 06. More on External Tables.mp4
+│   ├── 07. Recap | Introduction to Lakehouse Architecture.mp4
+│   ├── 08. Synapse : Dedicated SQL Pool.mp4
+│   ├── 09. Dedicated SQL Pool : Distribution Types.mp4
+│   ├── 10. Table Creation with Round-Robin & Hash Distribution (Polybase).mp4
+│   ├── 11. Dedicated SQL Pool : Two ways to Load the Data.mp4
+│   ├── 12. Apache Spark SQL Pool.mp4
+│   ├── 13. Spark Table .mp4
+│   ├── 14. Running Notes.pdf
+│   └── 15. Summary Document.pdf
+├── week24-azure-project
+│   ├── 01. Project Datasets - 01. orders_new.csv
+│   ├── 02. Project Datasets - 02. customers.csv
+│   ├── 03. Project Datasets - 03. orders.csv
+│   ├── 04. Project Use-case Explanation.mp4
+│   ├── 05. Building Project Pipeline : Resource Creation.mp4
+│   ├── 06. Continuation : Building Project Pipeline.mp4
+│   ├── 07. Creating Azure SQL DB : Lookup Table.mp4
+│   ├── 08. Developing Logic using Interactive Databricks Cluster .mp4
+│   ├── 09. Creation of Azure Data Factory Pipeline with Storage Event Trigger.mp4
+│   ├── 10. Use-case 1 Recap : Pipeline Resource Creation.mp4
+│   ├── 11. Scenario 2 : Parameterized Approach to Dynamically Read Filenames.mp4
+│   ├── 12. Notebook Execution using Interactive Cluster.mp4
+│   ├── 13. Making the Pipeline Generic - Generic Mount Code | Secured Storage Account Key.mp4
+│   ├── 14. Background Activity : Ingesting Data from Amazon S3 to Azure.mp4
+│   ├── 15. Continuation : Ingestion of Data from Amazon S3 to Azure.mp4
+│   ├── 16. Background Activity : Populating table in Azure SQL DB.mp4
+│   ├── 17. Final Results : Joining Tables .mp4
+│   ├── 18. Running Notes.pdf
+│   └── 19. Summary Document .pdf
+├── week25-data-modeling-and-system-design
+│   ├── 01. SCD Implementation Code - 01. SCD_Implementation_code.zip
+│   ├── 02. What is Data Modeling | Normal Forms.mp4
+│   ├── 03. Normalization - OLTP Systems.mp4
+│   ├── 04. Modeling Datawarehouse (DWH) | Fact & Dimension Tables.mp4
+│   ├── 05. More on Fact & Dimension.mp4
+│   ├── 06. Surrogate Key.mp4
+│   ├── 07. Steps Involved in Dimensional Modeling .mp4
+│   ├── 08. Optimizing the Data Modeling Process | Choosing the Right Grain.mp4
+│   ├── 09. Dimension Table Vs One Big Table (OBT).mp4
+│   ├── 10. SCD Type 2 Implementation in Pyspark.mp4
+│   ├── 11. SCD Type 2 Implementation in Pyspark Continuation.mp4
+│   ├── 12. Running Notes.pdf
+│   └── 13. Summary Document.pdf
+├── week26-apache-spark-structured-streaming
+│   ├── 01. Practice Files - 01. file4.json
+│   ├── 02. Practice Files - 02. file3.json
+│   ├── 03. Practice Files - 03. file2.json
+│   ├── 04. Practice Files - 04. file1.json
+│   ├── 05. Difference between Batch & Stream Processing.mp4
+│   ├── 06. Challenges of Stream Processing.mp4
+│   ├── 07. Session 3.mp4
+│   ├── 08. Session 4.mp4
+│   └── 09. Running Notes.pdf
+└── week27-autoloader
+    ├── 01. Session 1 .mp4
+    ├── 02. Session 2.mp4
+    ├── 03. Session 3.mp4
+    ├── 04. Session 4.mp4
+    └── 05. Session 5.mp4
+
+34 directories, 516 files
+
+Any queries, message at @nowAseller_bot on telegram
